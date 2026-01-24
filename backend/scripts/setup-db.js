@@ -1,5 +1,4 @@
-import sqlite3 from 'sqlite3';
-import { open } from 'sqlite';
+import { Database } from 'better-sqlite3';
 import pg from 'pg';
 import dotenv from 'dotenv';
 

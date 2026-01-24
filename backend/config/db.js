@@ -1,5 +1,4 @@
-import sqlite3 from 'sqlite3';
-import { open } from 'sqlite';
+import { Database } from 'better-sqlite3';
 import pg from 'pg';
 import dotenv from 'dotenv';
 
@@ -38,10 +37,7 @@ export const initDB = async () => {
     const sqlitePath = process.env.DB_PATH || './database.sqlite';
     
     try {
-      db = await open({
-        filename: sqlitePath,
-        driver: sqlite3.Database,
-      });
+      db = new Database(sqlitePath);
       
       console.log('Подключено к SQLite');
     } catch (err) {
@@ -60,13 +56,13 @@ export const runQuery = async (query, params = []) => {
     const res = await db.query(query, params);
     return res.rows;
   } else {
-    // Для SQLite используем библиотеку sqlite
+    // Для SQLite используем better-sqlite3
     if (query.trim().toUpperCase().startsWith('SELECT')) {
       // Если это SELECT запрос
-      return await db.all(query, params);
+      return db.prepare(query).all(...params);
     } else {
       // Если это INSERT, UPDATE, DELETE
-      return await db.run(query, params);
+      return db.prepare(query).run(...params);
     }
   }
 };
@@ -77,8 +73,8 @@ export const runInsert = async (query, params = []) => {
     const res = await db.query(query, params);
     return res.rows;
   } else {
-    const result = await db.run(query, params);
-    return { lastID: result.lastID };
+    const result = db.prepare(query).run(...params);
+    return { lastID: result.lastInsertRowid };
   }
 };
 
