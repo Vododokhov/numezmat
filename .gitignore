@@ -2,12 +2,6 @@
 # Dependencies
 node_modules/
 
-# Build outputs
-dist/
-build/
-coverage/
-htmlcov/
-
 # Environment variables
 .env
 .env.local
@@ -18,20 +12,32 @@ htmlcov/
 .idea/
 *.swp
 *.swo
-*.tmp
 
 # Logs
 *.log
 
-# Python cache
+# Temporary files
+*.tmp
+
+# Build outputs
+dist/
+build/
+target/
+
+# Python cache (if any Python files exist)
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
 
-# Testing
-.pytest_cache/
-.mypy_cache/
+# Coverage reports
+coverage/
+htmlcov/
+.coverage
+
+# Database migration backups (if applicable)
+*.backup
+*.bak
 
 # OS generated files
 .DS_Store
