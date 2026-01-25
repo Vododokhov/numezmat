@@ -1,6 +1,6 @@
-import { Database } from 'better-sqlite3';
-import pg from 'pg';
-import dotenv from 'dotenv';
+const sqlite3 = require('sqlite3').verbose();
+const { Client } = require('pg');
+require('dotenv').config();
 
 dotenv.config();
 
@@ -9,8 +9,7 @@ const DB_TYPE = process.env.DB_TYPE || 'sqlite';
 async function setupDatabase() {
   if (DB_TYPE === 'postgres') {
     // Настройка PostgreSQL
-    const { Pool } = pg;
-    const pool = new Pool({
+    const client = new Client({
       user: process.env.DB_USER || 'postgres',
       host: process.env.DB_HOST || 'localhost',
       database: process.env.DB_NAME || 'numismatics_crm',
@@ -18,9 +17,11 @@ async function setupDatabase() {
       port: parseInt(process.env.DB_PORT) || 5432,
     });
 
+    await client.connect();
+
     try {
       // Создание таблиц
-      await pool.query(`
+      await client.query(`
         CREATE TABLE IF NOT EXISTS users (
           id SERIAL PRIMARY KEY,
           username VARCHAR(255) NOT NULL UNIQUE,
@@ -32,7 +33,7 @@ async function setupDatabase() {
         );
       `);
 
-      await pool.query(`
+      await client.query(`
         CREATE TABLE IF NOT EXISTS collectible_items (
           id SERIAL PRIMARY KEY,
           user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
@@ -54,7 +55,7 @@ async function setupDatabase() {
         );
       `);
 
-      await pool.query(`
+      await client.query(`
         CREATE TABLE IF NOT EXISTS history_log (
           id SERIAL PRIMARY KEY,
           user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
@@ -68,24 +69,31 @@ async function setupDatabase() {
       `);
 
       console.log('✅ Таблицы PostgreSQL успешно созданы');
-      await pool.end();
+      await client.end();
     } catch (err) {
       console.error('❌ Ошибка при создании таблиц PostgreSQL:', err);
-      await pool.end();
+      await client.end();
       process.exit(1);
     }
   } else {
     // Настройка SQLite
     const sqlitePath = process.env.DB_PATH || './database.sqlite';
     
-    const db = await open({
-      filename: sqlitePath,
-      driver: sqlite3.Database,
-    });
+    const db = new sqlite3.Database(sqlitePath);
+
+    // Helper function to promisify database operations
+    const runQuery = (query) => {
+      return new Promise((resolve, reject) => {
+        db.run(query, (err) => {
+          if (err) reject(err);
+          else resolve();
+        });
+      });
+    };
 
     try {
       // Создание таблиц
-      await db.exec(`
+      await runQuery(`
         CREATE TABLE IF NOT EXISTS users (
           id INTEGER PRIMARY KEY AUTOINCREMENT,
           username TEXT NOT NULL UNIQUE,
@@ -97,7 +105,7 @@ async function setupDatabase() {
         );
       `);
 
-      await db.exec(`
+      await runQuery(`
         CREATE TABLE IF NOT EXISTS collectible_items (
           id INTEGER PRIMARY KEY AUTOINCREMENT,
           user_id INTEGER NOT NULL,
@@ -120,7 +128,7 @@ async function setupDatabase() {
         );
       `);
 
-      await db.exec(`
+      await runQuery(`
         CREATE TABLE IF NOT EXISTS history_log (
           id INTEGER PRIMARY KEY AUTOINCREMENT,
           user_id INTEGER NOT NULL,
@@ -136,10 +144,10 @@ async function setupDatabase() {
       `);
 
       console.log('✅ Таблицы SQLite успешно созданы');
-      await db.close();
+      db.close();
     } catch (err) {
       console.error('❌ Ошибка при создании таблиц SQLite:', err);
-      await db.close();
+      db.close();
       process.exit(1);
     }
   }
