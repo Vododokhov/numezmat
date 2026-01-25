@@ -10,7 +10,7 @@
     "start": "node backend/server.js",
     "build": "vite build",
     "preview": "vite preview",
-    "setup-db": "node backend/scripts/setup-db.js",
+    "setup-db": "node create-db.cjs",
     "migrate": "node backend/scripts/migrate.js",
     "test": "node test-server.js",
     "test-db": "node test-server.js"
