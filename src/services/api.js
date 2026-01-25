@@ -1,7 +1,7 @@
 // API сервис для взаимодействия с backend
 const API_BASE_URL = process.env.NODE_ENV === 'production' 
   ? 'https://your-domain.com/api'  // Замените на ваш домен
-  : 'http://localhost:5000/api';
+  : 'http://localhost:5001api';
 
 // Универсальная функция для выполнения API запросов
 const apiRequest = async (endpoint, options = {}) => {

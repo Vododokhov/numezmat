@@ -66,7 +66,7 @@ npm run setup-db
 npm run dev
 ```
 
-Приложение будет доступно по адресу `http://localhost:3000`, а сервер - по адресу `http://localhost:5000`.
+Приложение будет доступно по адресу `http://localhost:3000`, а сервер - по адресу `http://localhost:5001.
 
 #### Для продакшена:
 ```bash
