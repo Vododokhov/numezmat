@@ -1,4 +1,6 @@
-import { Database } from 'better-sqlite3';
+import betterSqlite3 from 'better-sqlite3';
+const { Database } = betterSqlite3;
+
 import pg from 'pg';
 import dotenv from 'dotenv';
 
