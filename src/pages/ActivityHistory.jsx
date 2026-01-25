@@ -95,13 +95,13 @@ const ActivityHistory = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-[#1D1D1F]">История активности</h1>
-        <p className="text-[#86868B]">Журнал всех действий в вашей коллекции</p>
+        <h1 className="text-2xl font-bold text-apple-primary">История активности</h1>
+        <p className="text-apple-secondary">Журнал всех действий в вашей коллекции</p>
       </div>
 
       <div className="card p-6 bg-white">
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-lg font-semibold text-[#1D1D1F]">Записи активности</h2>
+          <h2 className="text-lg font-semibold text-apple-primary">Записи активности</h2>
           <div className="flex space-x-3">
             <button className="btn btn-outline">
               <ArrowPathIcon className="h-4 w-4 mr-2" />
@@ -112,9 +112,9 @@ const ActivityHistory = () => {
 
         {sortedActivity.length === 0 ? (
           <div className="text-center py-12">
-            <ClockIcon className="mx-auto h-12 w-12 text-[#86868B]" />
-            <h3 className="mt-2 text-sm font-medium text-[#1D1D1F]">История активности пуста</h3>
-            <p className="mt-1 text-sm text-[#86868B]">
+            <ClockIcon className="mx-auto h-12 w-12 text-apple-secondary" />
+            <h3 className="mt-2 text-sm font-medium text-apple-primary">История активности пуста</h3>
+            <p className="mt-1 text-sm text-apple-secondary">
               Все действия с коллекцией будут отображаться здесь
             </p>
           </div>
@@ -122,7 +122,7 @@ const ActivityHistory = () => {
           <div className="space-y-8">
             {Object.entries(groupedActivities).map(([date, activities]) => (
               <div key={date}>
-                <h3 className="text-lg font-medium text-[#1D1D1F] mb-4">{date}</h3>
+                <h3 className="text-lg font-medium text-apple-primary mb-4">{date}</h3>
                 <div className="space-y-4">
                   {activities.map((activity) => (
                     <div 
@@ -134,17 +134,17 @@ const ActivityHistory = () => {
                           {getActionIcon(activity.action)}
                         </div>
                         <div className="ml-3 flex-1">
-                          <p className="text-sm font-medium text-[#1D1D1F]">
+                          <p className="text-sm font-medium text-apple-primary">
                             {getActionDescription(activity.action, activity.itemTitle)}
                           </p>
-                          <p className="text-xs text-[#86868B] mt-1">
+                          <p className="text-xs text-apple-secondary mt-1">
                             {new Date(activity.timestamp).toLocaleTimeString('ru-RU', { 
                               hour: '2-digit', 
                               minute: '2-digit' 
                             })}
                           </p>
                           {activity.details && (
-                            <p className="text-xs text-[#86868B] mt-1">
+                            <p className="text-xs text-apple-secondary mt-1">
                               {activity.details}
                             </p>
                           )}
@@ -162,18 +162,18 @@ const ActivityHistory = () => {
       {/* Статистика активности */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="card p-4 bg-white">
-          <div className="text-sm text-[#86868B]">Всего действий</div>
-          <div className="text-2xl font-bold text-[#1D1D1F]">{activityLog.length}</div>
+          <div className="text-sm text-apple-secondary">Всего действий</div>
+          <div className="text-2xl font-bold text-apple-primary">{activityLog.length}</div>
         </div>
         <div className="card p-4 bg-white">
-          <div className="text-sm text-[#86868B]">Добавлено предметов</div>
-          <div className="text-2xl font-bold text-[#1D1D1F]">
+          <div className="text-sm text-apple-secondary">Добавлено предметов</div>
+          <div className="text-2xl font-bold text-apple-primary">
             {activityLog.filter(log => log.action === 'add').length}
           </div>
         </div>
         <div className="card p-4 bg-white">
-          <div className="text-sm text-[#86868B]">Изменено предметов</div>
-          <div className="text-2xl font-bold text-[#1D1D1F]">
+          <div className="text-sm text-apple-secondary">Изменено предметов</div>
+          <div className="text-2xl font-bold text-apple-primary">
             {activityLog.filter(log => log.action === 'edit').length}
           </div>
         </div>
