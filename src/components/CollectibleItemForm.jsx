@@ -88,15 +88,15 @@ const CollectibleItemForm = ({ item = null, onSave, onCancel }) => {
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
-        <div className="p-6 border-b border-[#D2D2D7]">
+      <div className="bg-white rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+        <div className="p-6 border-b border-gray-300">
           <div className="flex justify-between items-center">
-            <h2 className="text-xl font-bold text-[#1D1D1F]">
+            <h2 className="text-xl font-bold text-apple-primary">
               {item ? 'Редактировать предмет' : 'Добавить новый предмет'}
             </h2>
             <button 
               onClick={onCancel}
-              className="text-[#86868B] hover:text-[#1D1D1F]"
+              className="text-apple-secondary hover:text-apple-primary"
             >
               <XMarkIcon className="h-6 w-6" />
             </button>
@@ -108,7 +108,7 @@ const CollectibleItemForm = ({ item = null, onSave, onCancel }) => {
             {/* Основная информация */}
             <div className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-[#1D1D1F] mb-1">Название *</label>
+                <label className="block text-sm font-medium text-apple-primary mb-1">Название *</label>
                 <input
                   type="text"
                   name="title"
@@ -121,7 +121,7 @@ const CollectibleItemForm = ({ item = null, onSave, onCancel }) => {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-[#1D1D1F] mb-1">Описание</label>
+                <label className="block text-sm font-medium text-apple-primary mb-1">Описание</label>
                 <textarea
                   name="description"
                   value={formData.description}
@@ -134,7 +134,7 @@ const CollectibleItemForm = ({ item = null, onSave, onCancel }) => {
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-[#1D1D1F] mb-1">Год выпуска</label>
+                  <label className="block text-sm font-medium text-apple-primary mb-1">Год выпуска</label>
                   <input
                     type="number"
                     name="year"
@@ -146,7 +146,7 @@ const CollectibleItemForm = ({ item = null, onSave, onCancel }) => {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-[#1D1D1F] mb-1">Номинал</label>
+                  <label className="block text-sm font-medium text-apple-primary mb-1">Номинал</label>
                   <input
                     type="text"
                     name="denomination"
@@ -159,7 +159,7 @@ const CollectibleItemForm = ({ item = null, onSave, onCancel }) => {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-[#1D1D1F] mb-1">Страна происхождения</label>
+                <label className="block text-sm font-medium text-apple-primary mb-1">Страна происхождения</label>
                 <input
                   type="text"
                   name="country"
@@ -171,7 +171,7 @@ const CollectibleItemForm = ({ item = null, onSave, onCancel }) => {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-[#1D1D1F] mb-1">Тип предмета</label>
+                <label className="block text-sm font-medium text-apple-primary mb-1">Тип предмета</label>
                 <select
                   name="itemType"
                   value={formData.itemType}
@@ -185,7 +185,7 @@ const CollectibleItemForm = ({ item = null, onSave, onCancel }) => {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-[#1D1D1F] mb-1">Состояние (сохранность)</label>
+                <label className="block text-sm font-medium text-apple-primary mb-1">Состояние (сохранность)</label>
                 <select
                   name="condition"
                   value={formData.condition}
@@ -204,7 +204,7 @@ const CollectibleItemForm = ({ item = null, onSave, onCancel }) => {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-[#1D1D1F] mb-1">Цена (в {settings.currency})</label>
+                <label className="block text-sm font-medium text-apple-primary mb-1">Цена (в {settings.currency})</label>
                 <input
                   type="number"
                   name="price"
@@ -217,7 +217,7 @@ const CollectibleItemForm = ({ item = null, onSave, onCancel }) => {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-[#1D1D1F] mb-1">Категория</label>
+                <label className="block text-sm font-medium text-apple-primary mb-1">Категория</label>
                 <select
                   name="category"
                   value={formData.category}
@@ -237,7 +237,7 @@ const CollectibleItemForm = ({ item = null, onSave, onCancel }) => {
               {formData.itemType === 'coin' && (
                 <>
                   <div>
-                    <label className="block text-sm font-medium text-[#1D1D1F] mb-1">Материал</label>
+                    <label className="block text-sm font-medium text-apple-primary mb-1">Материал</label>
                     <input
                       type="text"
                       name="material"
@@ -249,7 +249,7 @@ const CollectibleItemForm = ({ item = null, onSave, onCancel }) => {
                   </div>
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-medium text-[#1D1D1F] mb-1">Диаметр (мм)</label>
+                      <label className="block text-sm font-medium text-apple-primary mb-1">Диаметр (мм)</label>
                       <input
                         type="number"
                         name="diameter"
@@ -261,7 +261,7 @@ const CollectibleItemForm = ({ item = null, onSave, onCancel }) => {
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-[#1D1D1F] mb-1">Вес (гр)</label>
+                      <label className="block text-sm font-medium text-apple-primary mb-1">Вес (гр)</label>
                       <input
                         type="number"
                         name="weight"
@@ -274,7 +274,7 @@ const CollectibleItemForm = ({ item = null, onSave, onCancel }) => {
                     </div>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-[#1D1D1F] mb-1">Гурт</label>
+                    <label className="block text-sm font-medium text-apple-primary mb-1">Гурт</label>
                     <input
                       type="text"
                       name="edge"
@@ -285,7 +285,7 @@ const CollectibleItemForm = ({ item = null, onSave, onCancel }) => {
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-[#1D1D1F] mb-1">Клеймо монетного двора</label>
+                    <label className="block text-sm font-medium text-apple-primary mb-1">Клеймо монетного двора</label>
                     <input
                       type="text"
                       name="mintMark"
@@ -301,7 +301,7 @@ const CollectibleItemForm = ({ item = null, onSave, onCancel }) => {
               {formData.itemType === 'banknote' && (
                 <>
                   <div>
-                    <label className="block text-sm font-medium text-[#1D1D1F] mb-1">Серийный номер</label>
+                    <label className="block text-sm font-medium text-apple-primary mb-1">Серийный номер</label>
                     <input
                       type="text"
                       name="serialNumber"
@@ -312,7 +312,7 @@ const CollectibleItemForm = ({ item = null, onSave, onCancel }) => {
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-[#1D1D1F] mb-1">Серия</label>
+                    <label className="block text-sm font-medium text-apple-primary mb-1">Серия</label>
                     <input
                       type="text"
                       name="series"
@@ -326,7 +326,7 @@ const CollectibleItemForm = ({ item = null, onSave, onCancel }) => {
               )}
 
               <div>
-                <label className="block text-sm font-medium text-[#1D1D1F] mb-1">Дизайнер</label>
+                <label className="block text-sm font-medium text-apple-primary mb-1">Дизайнер</label>
                 <input
                   type="text"
                   name="designer"
@@ -350,7 +350,7 @@ const CollectibleItemForm = ({ item = null, onSave, onCancel }) => {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-[#1D1D1F] mb-1">Заметки</label>
+                <label className="block text-sm font-medium text-apple-primary mb-1">Заметки</label>
                 <textarea
                   name="notes"
                   value={formData.notes}
@@ -367,9 +367,9 @@ const CollectibleItemForm = ({ item = null, onSave, onCancel }) => {
                   name="favorite"
                   checked={formData.favorite}
                   onChange={handleInputChange}
-                  className="h-4 w-4 text-[#0071E3] focus:ring-[#0071E3] border-gray-300 rounded"
+                  className="h-4 w-4 text-apple-accent focus:ring-apple-accent border-gray-300 rounded"
                 />
-                <label className="ml-2 block text-sm text-[#1D1D1F]">
+                <label className="ml-2 block text-sm text-apple-primary">
                   Добавить в избранное
                 </label>
               </div>
@@ -378,7 +378,7 @@ const CollectibleItemForm = ({ item = null, onSave, onCancel }) => {
 
           {/* Теги */}
           <div>
-            <label className="block text-sm font-medium text-[#1D1D1F] mb-1">Теги</label>
+            <label className="block text-sm font-medium text-apple-primary mb-1">Теги</label>
             <div className="flex">
               <input
                 type="text"
@@ -391,7 +391,7 @@ const CollectibleItemForm = ({ item = null, onSave, onCancel }) => {
               <button
                 type="button"
                 onClick={handleAddTag}
-                className="bg-[#0071E3] text-white px-4 rounded-r-lg hover:bg-[#005bbd]"
+                className="bg-apple-accent text-white px-4 rounded-r-lg hover:bg-blue-700"
               >
                 Добавить
               </button>
@@ -400,13 +400,13 @@ const CollectibleItemForm = ({ item = null, onSave, onCancel }) => {
               {formData.tags.map((tag, index) => (
                 <span
                   key={index}
-                  className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-[#F5F5F7] text-[#1D1D1F]"
+                  className="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-apple-bg text-apple-primary"
                 >
                   {tag}
                   <button
                     type="button"
                     onClick={() => handleRemoveTag(tag)}
-                    className="ml-2 text-[#86868B] hover:text-[#1D1D1F]"
+                    className="ml-2 text-apple-secondary hover:text-apple-primary"
                   >
                     ×
                   </button>
@@ -417,16 +417,16 @@ const CollectibleItemForm = ({ item = null, onSave, onCancel }) => {
 
           {/* Изображения */}
           <div>
-            <label className="block text-sm font-medium text-[#1D1D1F] mb-1">Изображения</label>
+            <label className="block text-sm font-medium text-apple-primary mb-1">Изображения</label>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-[#1D1D1F] mb-1">Лицевая сторона</label>
+                <label className="block text-sm font-medium text-apple-primary mb-1">Лицевая сторона</label>
                 <div className="flex items-center space-x-4">
                   <div className="flex-1">
-                    <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-[#D2D2D7] rounded-lg cursor-pointer bg-[#F5F5F7] hover:bg-[#e6e6e8]">
+                    <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer bg-apple-bg hover:bg-gray-200">
                       <div className="flex flex-col items-center justify-center pt-5 pb-6">
-                        <PhotoIcon className="w-8 h-8 text-[#86868B]" />
-                        <p className="text-xs text-[#86868B] mt-2">Нажмите для загрузки</p>
+                        <PhotoIcon className="w-8 h-8 text-apple-secondary" />
+                        <p className="text-xs text-apple-secondary mt-2">Нажмите для загрузки</p>
                       </div>
                       <input 
                         type="file" 
@@ -437,7 +437,7 @@ const CollectibleItemForm = ({ item = null, onSave, onCancel }) => {
                     </label>
                   </div>
                   {frontImagePreview && (
-                    <div className="w-16 h-16 border border-[#D2D2D7] rounded-lg overflow-hidden">
+                    <div className="w-16 h-16 border border-gray-300 rounded-lg overflow-hidden">
                       <img src={frontImagePreview} alt="Лицевая сторона" className="w-full h-full object-cover" />
                     </div>
                   )}
@@ -445,13 +445,13 @@ const CollectibleItemForm = ({ item = null, onSave, onCancel }) => {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-[#1D1D1F] mb-1">Оборотная сторона</label>
+                <label className="block text-sm font-medium text-apple-primary mb-1">Оборотная сторона</label>
                 <div className="flex items-center space-x-4">
                   <div className="flex-1">
-                    <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-[#D2D2D7] rounded-lg cursor-pointer bg-[#F5F5F7] hover:bg-[#e6e6e8]">
+                    <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer bg-apple-bg hover:bg-gray-200">
                       <div className="flex flex-col items-center justify-center pt-5 pb-6">
-                        <PhotoIcon className="w-8 h-8 text-[#86868B]" />
-                        <p className="text-xs text-[#86868B] mt-2">Нажмите для загрузки</p>
+                        <PhotoIcon className="w-8 h-8 text-apple-secondary" />
+                        <p className="text-xs text-apple-secondary mt-2">Нажмите для загрузки</p>
                       </div>
                       <input 
                         type="file" 
@@ -462,7 +462,7 @@ const CollectibleItemForm = ({ item = null, onSave, onCancel }) => {
                     </label>
                   </div>
                   {backImagePreview && (
-                    <div className="w-16 h-16 border border-[#D2D2D7] rounded-lg overflow-hidden">
+                    <div className="w-16 h-16 border border-gray-300 rounded-lg overflow-hidden">
                       <img src={backImagePreview} alt="Оборотная сторона" className="w-full h-full object-cover" />
                     </div>
                   )}
@@ -471,7 +471,7 @@ const CollectibleItemForm = ({ item = null, onSave, onCancel }) => {
             </div>
           </div>
 
-          <div className="flex justify-end space-x-3 pt-4 border-t border-[#D2D2D7]">
+          <div className="flex justify-end space-x-3 pt-4 border-t border-gray-300">
             <button
               type="button"
               onClick={onCancel}

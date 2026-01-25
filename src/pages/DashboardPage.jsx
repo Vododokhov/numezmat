@@ -67,32 +67,32 @@ const DashboardPage = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-[#1D1D1F]">Панель управления</h1>
-        <p className="text-[#86868B]">Обзор вашей коллекции нумизматики</p>
+        <h1 className="text-2xl font-bold text-apple-primary">Панель управления</h1>
+        <p className="text-apple-secondary">Обзор вашей коллекции нумизматики</p>
       </div>
 
       {/* Статистические карточки */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <div className="card p-6 bg-white">
           <div className="flex items-center">
-            <div className="p-3 rounded-xl bg-[#F5F5F7]">
-              <CircleStackIcon className="h-6 w-6 text-[#0071E3]" />
+            <div className="p-3 rounded-xl bg-apple-bg">
+              <CircleStackIcon className="h-6 w-6 text-apple-accent" />
             </div>
             <div className="ml-4">
-              <p className="text-sm font-medium text-[#86868B]">Всего предметов</p>
-              <p className="text-2xl font-bold text-[#1D1D1F]">{stats.totalItems}</p>
+              <p className="text-sm font-medium text-apple-secondary">Всего предметов</p>
+              <p className="text-2xl font-bold text-apple-primary">{stats.totalItems}</p>
             </div>
           </div>
         </div>
 
         <div className="card p-6 bg-white">
           <div className="flex items-center">
-            <div className="p-3 rounded-xl bg-[#F5F5F7]">
-              <CurrencyDollarIcon className="h-6 w-6 text-[#34C759]" />
+            <div className="p-3 rounded-xl bg-apple-bg">
+              <CurrencyDollarIcon className="h-6 w-6 text-green-500" />
             </div>
             <div className="ml-4">
-              <p className="text-sm font-medium text-[#86868B]">Общая стоимость</p>
-              <p className="text-2xl font-bold text-[#1D1D1F]">
+              <p className="text-sm font-medium text-apple-secondary">Общая стоимость</p>
+              <p className="text-2xl font-bold text-apple-primary">
                 {stats.totalValue.toLocaleString('ru-RU')} {settings.currency}
               </p>
             </div>
@@ -101,24 +101,24 @@ const DashboardPage = () => {
 
         <div className="card p-6 bg-white">
           <div className="flex items-center">
-            <div className="p-3 rounded-xl bg-[#F5F5F7]">
-              <HeartIcon className="h-6 w-6 text-[#FF3B30]" />
+            <div className="p-3 rounded-xl bg-apple-bg">
+              <HeartIcon className="h-6 w-6 text-red-500" />
             </div>
             <div className="ml-4">
-              <p className="text-sm font-medium text-[#86868B]">В избранном</p>
-              <p className="text-2xl font-bold text-[#1D1D1F]">{stats.favoriteCount}</p>
+              <p className="text-sm font-medium text-apple-secondary">В избранном</p>
+              <p className="text-2xl font-bold text-apple-primary">{stats.favoriteCount}</p>
             </div>
           </div>
         </div>
 
         <div className="card p-6 bg-white">
           <div className="flex items-center">
-            <div className="p-3 rounded-xl bg-[#F5F5F7]">
-              <ArrowTrendingUpIcon className="h-6 w-6 text-[#AF52DE]" />
+            <div className="p-3 rounded-xl bg-apple-bg">
+              <ArrowTrendingUpIcon className="h-6 w-6 text-purple-500" />
             </div>
             <div className="ml-4">
-              <p className="text-sm font-medium text-[#86868B]">Недавно добавлено</p>
-              <p className="text-2xl font-bold text-[#1D1D1F]">
+              <p className="text-sm font-medium text-apple-secondary">Недавно добавлено</p>
+              <p className="text-2xl font-bold text-apple-primary">
                 {stats.recentAdditions.length}
               </p>
             </div>
@@ -130,7 +130,7 @@ const DashboardPage = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Диаграмма по типам предметов */}
         <div className="card p-6 bg-white">
-          <h2 className="text-lg font-semibold text-[#1D1D1F] mb-4">Распределение по типам</h2>
+          <h2 className="text-lg font-semibold text-apple-primary mb-4">Распределение по типам</h2>
           <ResponsiveContainer width="100%" height={300}>
             <PieChart>
               <Pie
@@ -154,7 +154,7 @@ const DashboardPage = () => {
 
         {/* Диаграмма по странам */}
         <div className="card p-6 bg-white">
-          <h2 className="text-lg font-semibold text-[#1D1D1F] mb-4">Распределение по странам</h2>
+          <h2 className="text-lg font-semibold text-apple-primary mb-4">Распределение по странам</h2>
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={countryData}>
               <CartesianGrid strokeDasharray="3 3" />
@@ -170,8 +170,8 @@ const DashboardPage = () => {
       {/* Недавно добавленные предметы */}
       <div className="card p-6 bg-white">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg font-semibold text-[#1D1D1F]">Недавно добавленные</h2>
-          <ClockIcon className="h-5 w-5 text-[#86868B]" />
+          <h2 className="text-lg font-semibold text-apple-primary">Недавно добавленные</h2>
+          <ClockIcon className="h-5 w-5 text-apple-secondary" />
         </div>
         
         <div className="overflow-x-auto">
@@ -191,7 +191,7 @@ const DashboardPage = () => {
                 <tr key={item.id}>
                   <td className="font-medium">{item.title}</td>
                   <td>
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#F5F5F7] text-[#1D1D1F]">
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-apple-bg text-apple-primary">
                       {item.itemType === 'coin' && 'Монета'}
                       {item.itemType === 'banknote' && 'Банкнота'}
                       {item.itemType === 'medal' && 'Медаль'}

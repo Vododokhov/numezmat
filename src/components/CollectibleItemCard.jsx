@@ -23,36 +23,36 @@ const CollectibleItemCard = ({ item, type }) => {
   };
 
   return (
-    <div className="bg-apple-white rounded-lg shadow-md card-shadow overflow-hidden transition-all hover:shadow-lg">
+    <div className="bg-apple-white rounded-xl shadow-md card-shadow overflow-hidden transition-all hover:shadow-xl border border-gray-200">
       <div className="relative">
         <img
           src={showBack ? item.images.back : item.images.front}
           alt={item.name}
-          className="w-full h-48 object-contain p-4 bg-gray-50 cursor-pointer"
+          className="w-full h-48 object-contain p-4 bg-gray-50 cursor-pointer transition-transform duration-300 hover:scale-105"
           onClick={toggleImageSide}
         />
         <button
           onClick={toggleFavorite}
           className={`absolute top-2 right-2 p-1.5 rounded-full ${
-            isFavorite ? 'text-yellow-400 bg-yellow-50' : 'text-gray-400 bg-white'
-          } shadow-sm hover:scale-110 transition-transform`}
+            isFavorite ? 'text-yellow-500 bg-yellow-50' : 'text-gray-400 bg-white'
+          } shadow-md hover:scale-110 transition-transform hover:shadow-lg`}
         >
           <StarIcon className={`h-5 w-5 ${isFavorite ? 'fill-current' : ''}`} />
         </button>
         <button
           onClick={toggleImageSide}
-          className="absolute bottom-2 right-2 p-1.5 rounded-full text-gray-600 bg-white shadow-sm hover:bg-gray-50"
+          className="absolute bottom-2 right-2 p-1.5 rounded-full text-gray-600 bg-white shadow-md hover:bg-gray-50 hover:shadow-lg transition-all"
         >
           <ArrowPathIcon className="h-5 w-5" />
         </button>
         <div className="absolute top-2 left-2">
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-apple-accent">
+          <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-apple-accent text-white">
             {getTypeLabel(type)}
           </span>
         </div>
       </div>
       
-      <div className="p-4">
+      <div className="p-5">
         <div className="flex justify-between items-start">
           <div>
             <h3 className="text-lg font-medium text-apple-primary truncate max-w-[70%]">{item.name}</h3>
@@ -65,17 +65,17 @@ const CollectibleItemCard = ({ item, type }) => {
         
         <div className="mt-4 flex items-center justify-between">
           <div className="flex space-x-2">
-            <button className="p-1.5 text-gray-500 hover:text-apple-primary rounded-md hover:bg-gray-100">
+            <button className="p-2 text-gray-500 hover:text-apple-primary rounded-lg hover:bg-gray-100 transition-colors">
               <EyeIcon className="h-5 w-5" />
             </button>
-            <button className="p-1.5 text-gray-500 hover:text-blue-600 rounded-md hover:bg-blue-50">
+            <button className="p-2 text-gray-500 hover:text-apple-accent rounded-lg hover:bg-blue-50 transition-colors">
               <PencilIcon className="h-5 w-5" />
             </button>
-            <button className="p-1.5 text-gray-500 hover:text-red-600 rounded-md hover:bg-red-50">
+            <button className="p-2 text-gray-500 hover:text-red-600 rounded-lg hover:bg-red-50 transition-colors">
               <TrashIcon className="h-5 w-5" />
             </button>
           </div>
-          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+          <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
             {item.condition}
           </span>
         </div>
