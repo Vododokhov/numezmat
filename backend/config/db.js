@@ -1,4 +1,5 @@
-import { Database } from 'better-sqlite3';
+import Database from 'better-sqlite3';
+
 import pg from 'pg';
 import dotenv from 'dotenv';
 

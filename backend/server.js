@@ -18,7 +18,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 5001;
 
 // Middleware
 app.use(helmet()); // Защита заголовков
@@ -37,7 +37,9 @@ app.use(limiter);
 // Сервировка статических файлов
 app.use('/uploads', express.static(path.join(__dirname, '../public/uploads')));
 
-// Инициализация базы данных
+let server;
+
+// Инициализация базы данных и запуск сервера
 initDB()
   .then(() => {
     console.log('✅ База данных успешно инициализирована');
@@ -54,10 +56,21 @@ initDB()
     });
 
     // Запуск сервера
-    app.listen(PORT, '0.0.0.0', () => {
+    server = app.listen(PORT, '0.0.0.0', () => {
       console.log(`🚀 Сервер запущен на порту ${PORT}`);
       console.log(`🌍 Доступен по адресу http://localhost:${PORT}`);
       console.log(`📂 Загрузки файлов в: ${process.env.UPLOAD_PATH || './public/uploads'}`);
+    });
+
+    // Обработка ошибки при занятом порте
+    server.on('error', (err) => {
+      if (err.code === 'EADDRINUSE') {
+        console.error(`❌ Порт ${PORT} уже используется. Пожалуйста, закройте другое приложение, использующее этот порт.`);
+        process.exit(1);
+      } else {
+        console.error('❌ Ошибка сервера:', err);
+        process.exit(1);
+      }
     });
   })
   .catch(err => {
@@ -66,7 +79,14 @@ initDB()
   });
 
 // Обработка SIGINT для корректного завершения
-process.on('SIGINT', async () => {
+process.on('SIGINT', () => {
   console.log('\nПолучен сигнал SIGINT. Завершение работы...');
-  process.exit(0);
+  if (server) {
+    server.close(() => {
+      console.log('HTTP сервер корректно закрыт.');
+      process.exit(0);
+    });
+  } else {
+    process.exit(0);
+  }
 });
