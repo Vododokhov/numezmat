@@ -7,7 +7,6 @@
   --apple-bg-secondary: #F5F5F7;
   --apple-text-primary: #1D1D1F;
   --apple-text-secondary: #86868B;
-  --apple-accent: #0071E3;
   --apple-accent-blue: #0071E3;
 }
 
@@ -159,22 +158,6 @@ body {
 /* Smooth transitions */
 .transition-all {
   transition: all 0.2s ease-in-out;
-}
-
-/* Main content panel styles */
-.main-content-panel {
-  min-height: calc(100vh - theme('spacing.16'));
-  padding-top: 1rem;
-  padding-bottom: 1rem;
-}
-
-.content-wrapper {
-  max-width: 100%;
-  width: 100%;
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: 1rem;
-  padding-right: 1rem;
 }
 
 /* Custom scrollbar for Apple-like feel */

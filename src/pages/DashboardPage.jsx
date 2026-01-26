@@ -12,12 +12,12 @@ import {
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
 
 const DashboardPage = () => {
-  const { collectibles = [], settings = {} } = useStore();
+  const { collectibles, settings } = useStore();
 
   // Вычисляем статистику
   const stats = useMemo(() => {
     const totalItems = collectibles.length;
-    const totalValue = collectibles.reduce((sum, item) => sum + (item.price || 0), 0);
+    const totalValue = collectibles.reduce((sum, item) => sum + item.price, 0);
     const favoriteCount = collectibles.filter(item => item.favorite).length;
     
     const itemsByType = {
@@ -37,7 +37,7 @@ const DashboardPage = () => {
     }, {});
     
     const recentAdditions = [...collectibles]
-      .sort((a, b) => new Date(b.dateAdded || b.createdAt || new Date()) - new Date(a.dateAdded || a.createdAt || new Date()))
+      .sort((a, b) => new Date(b.dateAdded) - new Date(a.dateAdded))
       .slice(0, 5);
     
     return {
@@ -53,18 +53,16 @@ const DashboardPage = () => {
 
   // Подготовка данных для диаграмм
   const typeData = [
-    { name: 'Монеты', value: stats.itemsByType?.coin || 0 },
-    { name: 'Банкноты', value: stats.itemsByType?.banknote || 0 },
-    { name: 'Медали', value: stats.itemsByType?.medal || 0 }
+    { name: 'Монеты', value: stats.itemsByType.coin },
+    { name: 'Банкноты', value: stats.itemsByType.banknote },
+    { name: 'Медали', value: stats.itemsByType.medal }
   ];
 
   const COLORS = ['#0071E3', '#34C759', '#FF9500'];
 
-  const countryData = stats.itemsByCountry ? 
-    Object.entries(stats.itemsByCountry)
-      .map(([country, count]) => ({ name: country || 'Не указана', value: count }))
-      .slice(0, 5) // Только топ-5 стран
-    : [];
+  const countryData = Object.entries(stats.itemsByCountry)
+    .map(([country, count]) => ({ name: country, value: count }))
+    .slice(0, 5); // Только топ-5 стран
 
   return (
     <div className="space-y-6">
@@ -82,7 +80,7 @@ const DashboardPage = () => {
             </div>
             <div className="ml-4">
               <p className="text-sm font-medium text-apple-secondary">Всего предметов</p>
-              <p className="text-2xl font-bold text-apple-primary">{stats?.totalItems || 0}</p>
+              <p className="text-2xl font-bold text-apple-primary">{stats.totalItems}</p>
             </div>
           </div>
         </div>
@@ -95,7 +93,7 @@ const DashboardPage = () => {
             <div className="ml-4">
               <p className="text-sm font-medium text-apple-secondary">Общая стоимость</p>
               <p className="text-2xl font-bold text-apple-primary">
-                {(stats?.totalValue || 0).toLocaleString('ru-RU')} {settings?.currency || 'RUB'}
+                {stats.totalValue.toLocaleString('ru-RU')} {settings.currency}
               </p>
             </div>
           </div>
@@ -108,7 +106,7 @@ const DashboardPage = () => {
             </div>
             <div className="ml-4">
               <p className="text-sm font-medium text-apple-secondary">В избранном</p>
-              <p className="text-2xl font-bold text-apple-primary">{stats?.favoriteCount || 0}</p>
+              <p className="text-2xl font-bold text-apple-primary">{stats.favoriteCount}</p>
             </div>
           </div>
         </div>
@@ -121,7 +119,7 @@ const DashboardPage = () => {
             <div className="ml-4">
               <p className="text-sm font-medium text-apple-secondary">Недавно добавлено</p>
               <p className="text-2xl font-bold text-apple-primary">
-                {(stats?.recentAdditions?.length) || 0}
+                {stats.recentAdditions.length}
               </p>
             </div>
           </div>
@@ -133,51 +131,39 @@ const DashboardPage = () => {
         {/* Диаграмма по типам предметов */}
         <div className="card p-6 bg-white">
           <h2 className="text-lg font-semibold text-apple-primary mb-4">Распределение по типам</h2>
-          {typeData.some(item => item.value > 0) ? (
-            <ResponsiveContainer width="100%" height={300}>
-              <PieChart>
-                <Pie
-                  data={typeData}
-                  cx="50%"
-                  cy="50%"
-                  labelLine={false}
-                  outerRadius={80}
-                  fill="#8884d8"
-                  dataKey="value"
-                  label={({ name, percent }) => `${name}: ${(percent * 100).toFixed(0)}%`}
-                >
-                  {typeData.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                  ))}
-                </Pie>
-                <Tooltip formatter={(value) => [value, 'Количество']} />
-              </PieChart>
-            </ResponsiveContainer>
-          ) : (
-            <div className="h-[300px] flex items-center justify-center text-gray-500">
-              Недостаточно данных для отображения диаграммы
-            </div>
-          )}
+          <ResponsiveContainer width="100%" height={300}>
+            <PieChart>
+              <Pie
+                data={typeData}
+                cx="50%"
+                cy="50%"
+                labelLine={false}
+                outerRadius={80}
+                fill="#8884d8"
+                dataKey="value"
+                label={({ name, percent }) => `${name}: ${(percent * 100).toFixed(0)}%`}
+              >
+                {typeData.map((entry, index) => (
+                  <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                ))}
+              </Pie>
+              <Tooltip formatter={(value) => [value, 'Количество']} />
+            </PieChart>
+          </ResponsiveContainer>
         </div>
 
         {/* Диаграмма по странам */}
         <div className="card p-6 bg-white">
           <h2 className="text-lg font-semibold text-apple-primary mb-4">Распределение по странам</h2>
-          {countryData.length > 0 ? (
-            <ResponsiveContainer width="100%" height={300}>
-              <BarChart data={countryData}>
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="name" />
-                <YAxis />
-                <Tooltip />
-                <Bar dataKey="value" fill="#0071E3" />
-              </BarChart>
-            </ResponsiveContainer>
-          ) : (
-            <div className="h-[300px] flex items-center justify-center text-gray-500">
-              Недостаточно данных для отображения диаграммы
-            </div>
-          )}
+          <ResponsiveContainer width="100%" height={300}>
+            <BarChart data={countryData}>
+              <CartesianGrid strokeDasharray="3 3" />
+              <XAxis dataKey="name" />
+              <YAxis />
+              <Tooltip />
+              <Bar dataKey="value" fill="#0071E3" />
+            </BarChart>
+          </ResponsiveContainer>
         </div>
       </div>
 
@@ -201,29 +187,22 @@ const DashboardPage = () => {
               </tr>
             </thead>
             <tbody>
-              {stats.recentAdditions && stats.recentAdditions.length > 0 ? (
-                stats.recentAdditions.map((item) => (
-                  <tr key={item.id}>
-                    <td className="font-medium">{item.title || 'Без названия'}</td>
-                    <td>
-                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-apple-bg text-apple-primary">
-                        {item.itemType === 'coin' && 'Монета'}
-                        {item.itemType === 'banknote' && 'Банкнота'}
-                        {item.itemType === 'medal' && 'Медаль'}
-                        {!['coin', 'banknote', 'medal'].includes(item.itemType) && 'Неизвестный тип'}
-                      </span>
-                    </td>
-                    <td>{item.country || 'Не указана'}</td>
-                    <td>{item.year || 'Не указан'}</td>
-                    <td>{item.price ? item.price.toLocaleString('ru-RU') : '0'} {settings.currency || ''}</td>
-                    <td>{item.dateAdded ? new Date(item.dateAdded).toLocaleDateString('ru-RU') : 'Не указана'}</td>
-                  </tr>
-                ))
-              ) : (
-                <tr>
-                  <td colSpan="6" className="text-center py-4 text-gray-500">Нет недавно добавленных предметов</td>
+              {stats.recentAdditions.map((item) => (
+                <tr key={item.id}>
+                  <td className="font-medium">{item.title}</td>
+                  <td>
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-apple-bg text-apple-primary">
+                      {item.itemType === 'coin' && 'Монета'}
+                      {item.itemType === 'banknote' && 'Банкнота'}
+                      {item.itemType === 'medal' && 'Медаль'}
+                    </span>
+                  </td>
+                  <td>{item.country}</td>
+                  <td>{item.year}</td>
+                  <td>{item.price.toLocaleString('ru-RU')} {settings.currency}</td>
+                  <td>{new Date(item.dateAdded).toLocaleDateString('ru-RU')}</td>
                 </tr>
-              )}
+              ))}
             </tbody>
           </table>
         </div>
